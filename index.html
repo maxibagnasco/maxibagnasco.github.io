@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="videoanalisis.mb · Maximiliano Bagnasco">
+<meta property="og:description" content="Video análisis de hockey para clubes, equipos y jugadores.">
+<meta property="og:type" content="website">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Maximiliano Bagnasco · Video Análisis</title>
+<meta name="description" content="Video análisis de hockey para clubes, equipos y jugadores. Maximiliano Bagnasco, video analista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: hero con foto real de la torre de filmación; una sola columna narrativa: problema → quién → trayectoria → servicios (con cómo funciona) → galería → contacto */
+:root{
+  /* Tema único oscuro: azul noche, blanco y celeste */
+  --bg:#071731; --surface:#0E2446; --surface-2:#13305A; --ink:#EEF5FC; --muted:#9DB6D2; --line:#1F3D66;
+  --accent:#5EB8EE; --on-accent:#071731; --sky:#8CCBF4; --sky-soft:#0F2D55; --white:#FFFFFF;
+  --todo-bg:#3D3412; --todo-fg:#FBE7A1; --todo-line:#8C7522;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:8px; --max:1080px;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800;font-stretch:72%;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;font-stretch:78%}
+h3{font-size:1.3rem;font-weight:700;font-stretch:90%}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.eyebrow{font-family:var(--mono);font-size:clamp(.88rem,1.6vw,1rem);letter-spacing:.1em;text-transform:uppercase;color:var(--sky);display:flex;gap:.6rem;align-items:center}
+.muted{color:var(--muted)}
+
+/* Marcas de borrador */
+.todo{background:var(--todo-bg);color:var(--todo-fg);border-bottom:2px dashed var(--todo-line);padding:0 .25em;border-radius:3px;font-style:normal}
+body.clean .todo{background:transparent;border-bottom-color:transparent;color:inherit}
+body.clean .draft-only{display:none}
+.draftbar{background:var(--todo-bg);color:var(--todo-fg);font-size:.88rem;border-bottom:1px solid var(--todo-line)}
+.draftbar .wrap{display:flex;gap:.75rem 1.25rem;align-items:center;flex-wrap:wrap;padding-block:.55rem}
+.draftbar button{font:inherit;font-weight:600;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:.2rem .8rem;cursor:pointer}
+
+/* Nav */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:1rem;height:60px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:.6rem;white-space:nowrap;min-width:0}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:rec 1.6s infinite;flex:none}
+.brand b{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:1.2rem}
+.brand small{font:500 .7rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+@keyframes rec{50%{opacity:.25}}
+nav.links{display:flex;gap:1.1rem;margin-left:auto;font-size:.9rem}
+nav.links a{text-decoration:none;color:var(--muted);padding:.3rem 0;border-bottom:2px solid transparent}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink);border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:600 1rem var(--body);text-decoration:none;border-radius:999px;padding:.75rem 1.3rem;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:.45rem 1rem;font-size:.9rem}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;display:flex;gap:2px;pointer-events:none}
+.progress .seg{position:relative;height:100%;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:1px;overflow:hidden;min-width:2px}
+.progress .seg i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent)}
+.progress .ph{position:absolute;bottom:0;width:2px;height:7px;background:var(--white);border-radius:1px;transform:translateX(-1px);left:0}
+@media (max-width:900px){nav.links{display:none}header.nav .btn{margin-left:auto}}
+@media (max-width:420px){.brand small{display:none}}
+
+section{padding-block:clamp(56px,9vw,104px);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:.9rem;margin-bottom:2.5rem}
+
+/* Hero */
+.hero{border-top:0;padding-block:clamp(36px,6vw,72px) clamp(48px,8vw,90px);background:linear-gradient(180deg,var(--sky-soft),var(--bg) 80%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero-grid>*{min-width:0}
+.hero .kicker{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.2;margin-top:1rem;max-width:30ch;text-wrap:balance}
+.hero .lead{font-size:1.08rem;color:var(--muted);margin-top:1.1rem}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.creds{list-style:none;margin:2.2rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.creds li{display:grid;gap:.15rem;font-size:.92rem;line-height:1.35}
+.creds b{font-weight:600}
+.creds span{font:500 .72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:560px){.creds{grid-template-columns:1fr}}
+.hero-photo{position:relative;margin:0;aspect-ratio:4/5;max-width:100%;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 18%,#000 55%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 18%,#000 55%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 80%,transparent 100%);mask-composite:intersect}
+.hero-photo figcaption{position:absolute;left:auto;right:12px;bottom:24px;display:flex;gap:.6rem;align-items:center;font:500 .75rem var(--mono);color:var(--white);background:rgba(7,23,49,.72);backdrop-filter:blur(6px);padding:.5rem .75rem;border-radius:8px}
+.hero-photo figcaption b{background:var(--accent);color:var(--on-accent);padding:1px 6px;border-radius:3px}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:2rem}.hero-photo{max-width:440px;aspect-ratio:4/4.4}.hero-photo img{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,#000 75%,transparent 100%)}}
+
+/* Problema */
+.problem{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem}
+.problem>*{min-width:0}
+.statcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(1.25rem,3vw,2rem);display:grid;gap:1rem;align-content:start}
+.statcard .big{font-family:var(--display);font-weight:800;font-stretch:72%;font-size:clamp(3.5rem,9vw,5.5rem);line-height:.9;color:var(--accent);font-variant-numeric:tabular-nums}
+.recall{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line)}
+.recall i{display:block;height:100%;background:var(--accent)}
+.recall-legend{display:flex;justify-content:space-between;font:500 .72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.source{font-size:.8rem;color:var(--muted)}
+.source a{color:var(--sky)}
+.points{display:grid;gap:1.6rem;align-content:start}
+.point{display:grid;gap:.4rem;padding-left:1.1rem;border-left:2px solid var(--accent)}
+@media (max-width:820px){.problem{grid-template-columns:1fr}}
+
+/* Quién soy */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:start}
+.about>*{min-width:0}
+.about .text{display:grid;gap:1.1rem}
+.about-photo{margin:0;aspect-ratio:4/5;max-width:100%;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.about-photo{max-width:360px}}
+.milestones{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:2px solid var(--line)}
+.milestones li{position:relative;padding:0 0 1.4rem 1.4rem;display:grid;gap:.1rem}
+.milestones li:last-child{padding-bottom:0}
+.milestones li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.milestones li.now::before{background:var(--accent)}
+.milestones span{font:500 .75rem var(--mono);color:var(--sky);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+
+/* Proceso como línea de tiempo de edición */
+.editor{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ed-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);font:500 .75rem var(--mono);color:var(--muted);flex-wrap:wrap}
+.ed-bar .rec{display:flex;align-items:center;gap:.5rem}
+.ed-bar .rec i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:rec 1.6s infinite}
+.ed-bar #edTc{color:var(--ink);font-variant-numeric:tabular-nums}
+.ed-body{position:relative;padding:0 1rem 1.25rem}
+.ruler{display:grid;grid-template-columns:repeat(4,1fr);font:500 .7rem var(--mono);color:var(--muted);height:30px;align-items:end;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ruler span{border-left:1px solid var(--line);padding-left:6px;height:100%;display:flex;align-items:flex-end;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%) bottom/100% 6px no-repeat}
+.clips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.clip{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;align-content:start;cursor:pointer;transition:border-color .2s,transform .2s}
+.clip:hover{transform:translateY(-2px)}
+.clip .film{height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font:500 .66rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2) radial-gradient(circle,var(--bg) 1.6px,transparent 2px) 0 2px/9px 18px repeat-x;transition:background-color .2s,color .2s}
+.clip .film b{background:var(--surface-2);padding:0 4px;border-radius:2px;font-weight:500}
+.clip .txt{padding:.9rem .9rem 1rem;display:grid;gap:.45rem}
+.clip p{font-size:.93rem;color:var(--muted)}
+.clip.on{border-color:var(--accent)}
+.clip.on .film{background-color:var(--accent);color:var(--on-accent)}
+.clip.on .film b{background:var(--accent)}
+.clip:not(:last-child)::after{content:"✂";position:absolute;right:-14px;top:3px;width:14px;text-align:center;font-size:.7rem;color:var(--sky)}
+.playhead2{position:absolute;top:22px;height:66px;left:1rem;width:2px;background:var(--white);box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none;z-index:2}
+.playhead2::before{content:"";position:absolute;top:-8px;left:-6px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--white)}
+@media (max-width:760px){
+  .ruler{display:none}
+  .ed-body{padding:1rem 1rem 1.25rem 2.2rem}
+  .clips{grid-template-columns:1fr;gap:12px}
+  .clips::before{content:"";position:absolute;left:-1.2rem;top:0;bottom:0;width:2px;background:var(--line)}
+  .clip:not(:last-child)::after{right:auto;left:-1.62rem;top:auto;bottom:-15px;width:14px}
+  .playhead2{top:1rem;bottom:auto;left:.55rem!important;width:1.2rem;height:2px}
+  .playhead2::before{top:-6px;left:-8px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:9px solid var(--white);border-right:0}
+}
+
+/* Servicios */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(1.25rem,3vw,2rem);display:grid;grid-template-rows:auto auto 1fr;gap:1.1rem;min-width:0}
+.plan .for{font:500 .75rem var(--mono);color:var(--sky);text-transform:uppercase;letter-spacing:.06em}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:.7rem;align-content:start}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:.7rem}
+.plan li::before{content:"";width:12px;height:12px;margin-top:.45em;border-radius:2px;background:var(--accent)}
+.extra{display:flex;gap:.7rem;align-items:flex-start;background:var(--surface-2);border-radius:8px;padding:.75rem .9rem;font-size:.92rem}
+.extra b{font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--on-accent);background:var(--sky);padding:2px 6px;border-radius:3px;white-space:nowrap;margin-top:.15rem}
+.plan .btn{width:100%}
+.extra-hl{margin-top:1.25rem;align-items:center;gap:1rem;padding:1.1rem 1.4rem;border:1.5px solid var(--accent);border-radius:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 22%,var(--surface)),var(--surface) 70%);box-shadow:0 12px 30px -18px color-mix(in srgb,var(--accent) 70%,transparent)}
+.extra-hl b{font-size:.78rem;padding:4px 10px;margin:0;background:var(--accent)}
+.extra-hl span{display:grid;gap:.1rem;color:var(--muted);font-size:.92rem}
+.extra-hl strong{color:var(--ink);font-family:var(--display);font-weight:700;font-stretch:90%;font-size:clamp(1.05rem,2vw,1.25rem)}
+.plan ul.svc{gap:1rem;align-content:space-evenly}
+.plan ul.svc li span{font-size:.97rem}
+.plan ul.svc li{row-gap:.15rem}
+.plan ul.svc li b,.plan ul.svc li span{grid-column:2}
+.plan ul.svc li span{color:var(--muted);font-size:.93rem}
+.plan ul.svc li b{font-weight:600}
+.how-head{margin:clamp(3rem,6vw,4.5rem) 0 1.5rem;gap:.6rem}
+.h3-lg{font-size:clamp(1.4rem,2.8vw,1.9rem);font-weight:800;font-stretch:80%}
+@media (max-width:760px){.plans{grid-template-columns:1fr}}
+
+/* Trayectoria */
+.cv{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem}
+.cv>div{display:grid;gap:1rem;align-content:start;min-width:0}
+.cv ul{margin:0;padding:0;list-style:none;display:grid;gap:.9rem}
+.cv li{display:grid;gap:.1rem;line-height:1.4}
+.cv li span{font:500 .75rem var(--mono);color:var(--sky);letter-spacing:.04em}
+.cv li small{color:var(--muted);font-size:.88rem}
+.cv h3{padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.cv{grid-template-columns:1fr}}
+
+/* Galería */
+.gallery{position:relative}
+.track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:.5rem;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(300px,78%);scroll-snap-align:start;margin:0;display:grid;grid-template-rows:auto 1fr;gap:.7rem}
+.slide .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;position:relative}
+.slide .zoom::after{content:"⤢";position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(7,23,49,.7);color:var(--white);font-size:.95rem;opacity:0;transition:opacity .2s}
+.slide .zoom:hover::after,.slide .zoom:focus-visible::after{opacity:1}
+.slide img{width:100%;height:auto;aspect-ratio:4/5;max-width:100%;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;background:var(--surface)}
+.slide figcaption{display:grid;gap:.1rem;font-size:.92rem;line-height:1.4}
+.slide figcaption span{font:500 .72rem var(--mono);color:var(--sky);text-transform:uppercase;letter-spacing:.06em}
+.gal-ctrl{display:flex;align-items:center;gap:1rem;margin-top:1.2rem}
+.gal-ctrl button.arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font:600 1.1rem var(--body);display:grid;place-items:center}
+.gal-ctrl button.arrow:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:.5rem;margin-left:auto}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.dots button[aria-current="true"]{background:var(--accent);width:26px;border-radius:999px}
+
+/* Foto ampliada */
+.lightbox{position:fixed;inset:0;border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0;color:var(--ink)}
+.lightbox::backdrop{background:rgba(4,12,26,.92)}
+.lightbox[open]{display:grid;grid-template-rows:auto 1fr auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));gap:.8rem}
+.lb-top{display:flex;justify-content:space-between;align-items:center;font:500 .8rem var(--mono);color:var(--muted)}
+.lb-stage{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem;min-height:0}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;justify-self:center;border-radius:10px;min-height:0;max-height:calc(100vh - 170px)}
+.lightbox button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(7,23,49,.6);color:var(--ink);cursor:pointer;font:600 1.1rem var(--body);display:grid;place-items:center}
+.lb-cap{text-align:center;display:grid;gap:.1rem;font-size:.95rem}
+.lb-cap span{font:500 .72rem var(--mono);color:var(--sky);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:600px){.lb-stage{grid-template-columns:1fr}.lb-stage .lb-nav{display:none}}
+
+/* Testimonios */
+.quotes{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
+.quotes figure{flex:0 0 min(420px,85%);scroll-snap-align:start;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.5rem;display:grid;grid-template-rows:1fr auto auto;gap:1rem;align-content:start}
+.quotes blockquote{margin:0;font-size:1.05rem;line-height:1.55;padding-left:1rem;border-left:2px solid var(--accent)}
+.quotes .more summary{cursor:pointer;font-size:.88rem;color:var(--sky);list-style:none;display:inline-flex;gap:.4rem;align-items:center}
+.quotes .more summary::-webkit-details-marker{display:none}
+.quotes .more summary::after{content:"+";font-family:var(--mono)}
+.quotes .more[open] summary::after{content:"−"}
+.quotes .more p{font-size:.9rem;color:var(--muted);margin-top:.7rem}
+.quotes figcaption{font-size:.92rem;display:grid;gap:.1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.quotes figcaption span{font-size:.85rem}
+
+/* FAQ */
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:1.1rem 0;font-weight:600;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 1.3rem var(--mono);color:var(--accent);transition:transform .2s;line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:1.2rem;color:var(--muted)}
+
+/* Contacto */
+.contact{background:linear-gradient(135deg,var(--surface-2),var(--surface));border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:clamp(1.5rem,5vw,3.5rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact>*{min-width:0}
+.contact .rows{display:grid;gap:.8rem;align-content:start}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.8rem;flex-wrap:wrap}
+.crow small{font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block}
+.crow a{text-decoration:none}
+.crow a:hover{text-decoration:underline}
+.crow button{font:600 .82rem var(--body);background:transparent;color:var(--ink);border:1px solid currentColor;border-radius:999px;padding:.3rem .8rem;cursor:pointer}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+footer{padding-block:2rem 6rem;font-size:.85rem;color:var(--muted)}
+
+/* CTA flotante en celular */
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+@media (max-width:900px){.fab{display:inline-flex}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;border-radius:8px;font-size:.9rem;z-index:40}
+
+/* ===== Versión 2: sistema de color y legibilidad =====
+   Celeste = estructura y navegación. Color de acento (--hl) = datos clave y acciones.
+   Cada paleta define TODO el sistema (fondo, superficies, líneas, estructura y acento) desde una misma familia de color. */
+:root{ /* Paleta azul */
+  --bg:#071731; --surface:#0E2446; --surface-2:#13305A; --line:#1F3D66; --ink:#EEF5FC; --muted:#A9C0DA;
+  --accent:#5EB8EE; --sky:#8CCBF4; --sky-soft:#0F2D55; --band:#0A1C3B;
+  --hl:#2563EB; --hl-ink:#8EC5FF; --on-hl:#FFFFFF; --hl-soft:color-mix(in srgb,#2563EB 22%,#0E2446);
+  --card-a:#17357F; --card-b:#1F4FBF; --on-card:#FFFFFF; --on-card-2:rgba(255,255,255,.86);
+}
+/* Servicios: contenedores llenos con el color de la paleta */
+.plan{background:linear-gradient(155deg,var(--card-a),var(--card-b));border:0;color:var(--on-card);box-shadow:0 24px 50px -28px var(--card-a)}
+.plan h3,.plan ul.svc li b{color:var(--on-card)}
+.plan ul.svc li span,.plan>p.muted{color:var(--on-card-2)!important}
+.plan li::before{background:var(--on-card)!important}
+.plan .for{background:color-mix(in srgb,var(--on-card) 16%,transparent)!important;color:var(--on-card)!important}
+.plan .btn.primary{background:var(--on-card);border-color:var(--on-card);color:var(--card-a);box-shadow:none}
+.plan .btn.primary:hover{filter:none;opacity:.92}
+.plan :focus-visible{outline-color:var(--on-card)}
+.extra-hl{background:var(--surface)!important;border:1.5px solid var(--hl)!important;box-shadow:none!important}
+.hero-photo figcaption{background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.hero-photo figcaption b{background:var(--hl);color:var(--on-hl)}
+/* Acciones en violeta */
+.btn.primary{background:var(--hl);border-color:var(--hl);color:var(--on-hl);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--hl) 80%,transparent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn{min-height:48px}
+.btn.sm{min-height:40px}
+:focus-visible{outline:3px solid var(--hl-ink);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--hl);color:var(--on-hl);padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+/* Datos destacados dentro del texto */
+.hl{color:var(--hl-ink);font-weight:600}
+h1 em{color:var(--hl-ink)}
+.playhead2{height:44px}
+@media (max-width:760px){.playhead2{height:2px}}
+/* Ritmo de secciones: menos aire muerto, bandas alternadas en vez de líneas */
+section{padding-block:clamp(48px,7vw,88px);border-top:0}
+#problema,#trayectoria,#galeria,#faq{background:var(--band)}
+.sec-head{margin-bottom:2rem}
+.hero .lead{color:#C5D6E8}
+p.muted,.muted{color:#A9C0DA}
+/* Etiquetas pequeñas: mínimo legible */
+.eyebrow{font-weight:500}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--hl-ink);display:inline-block}
+.hero .eyebrow::before{display:none}
+.recall-legend,.creds span,.clip .film,.slide figcaption span,.plan .for,.crow small{font-size:.78rem}
+/* Problema: el dato principal en violeta */
+.statcard{border-color:color-mix(in srgb,var(--hl) 45%,var(--line));background:linear-gradient(160deg,var(--hl-soft),var(--surface) 60%)}
+.statcard .big{color:var(--hl-ink)}
+.recall i{background:linear-gradient(90deg,var(--hl),var(--hl-ink))}
+.point{border-left-color:var(--accent)}
+.point h3{font-size:1.2rem}
+/* Trayectoria: tarjetas con línea de tiempo y años en violeta */
+.cv{gap:1.25rem}
+.cv>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.4rem 1.6rem}
+.cv h3{font-size:1.15rem;border-bottom:1px solid var(--line);padding-bottom:.8rem}
+.cv ul{gap:1.1rem;padding-left:1rem;border-left:2px solid var(--line);margin-left:.3rem}
+.cv li{position:relative;gap:.25rem}
+.cv li::before{content:"";position:absolute;left:calc(-1rem - 6px);top:.3rem;width:10px;height:10px;border-radius:50%;background:var(--band);border:2px solid var(--hl-ink)}
+.cv li:first-child::before{background:var(--hl-ink)}
+.cv li span:not(.todo){justify-self:start;font:600 .78rem var(--mono);color:#FFFFFF;background:var(--hl-soft);border:1px solid color-mix(in srgb,var(--hl) 55%,transparent);padding:1px 8px;border-radius:999px;letter-spacing:.03em}
+.cv li small{color:#A9C0DA;font-size:.86rem;line-height:1.45}
+/* Servicios */
+.plan{border-radius:16px;gap:1.2rem}
+.plan .for{justify-self:start;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--sky);padding:4px 10px;border-radius:999px}
+.plan h3{font-size:1.45rem}
+.plan ul.svc li b{font-size:1.02rem}
+.extra-hl{border-color:var(--hl);background:linear-gradient(100deg,var(--hl-soft),var(--surface) 75%);box-shadow:0 14px 34px -20px var(--hl)}
+.extra-hl b{background:var(--hl);color:var(--on-hl)}
+/* Proceso: número de paso más visible */
+.clip .film b:first-child{color:inherit;font-weight:600}
+.clip h3{font-size:1.15rem}
+/* Galería: puntos con área táctil mayor */
+.dots{gap:0;flex-wrap:wrap;justify-content:flex-end;min-width:0;flex:1}
+@media (max-width:560px){.dots button{width:18px}.dots button::after{inset:5px}.dots button[aria-current="true"]{width:28px}}
+.dots button{width:24px;height:24px;background:transparent;position:relative}
+.dots button::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--line)}
+.dots button[aria-current="true"]{width:36px;background:transparent}
+.dots button[aria-current="true"]::after{background:var(--hl-ink);border-radius:999px}
+.slide figcaption{font-size:.95rem}
+/* Testimonios: los tres visibles en computadora */
+@media (min-width:900px){
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+  .quotes figure{flex:none}
+  .swipe-hint{display:none}
+}
+.quotes blockquote{border-left-color:var(--hl-ink)}
+.quotes figcaption b{font-size:1rem}
+/* Preguntas frecuentes: más fácil de leer y tocar */
+.faq{max-width:820px}
+.faq summary{padding:1.25rem .25rem;font-size:1.05rem;border-radius:8px}
+.faq summary:hover{color:var(--hl-ink)}
+.faq summary::after{color:var(--hl-ink)}
+.faq details[open] summary{color:var(--hl-ink)}
+.faq details p{padding:0 .25rem 1.3rem;font-size:1rem;line-height:1.65}
+/* Contacto */
+.contact{border-color:color-mix(in srgb,var(--hl) 40%,var(--line));background:linear-gradient(135deg,var(--hl-soft),var(--surface) 55%)}
+.contact h2{font-size:clamp(2rem,4.5vw,3rem)}
+.crow span,.crow a{font-size:1.05rem}
+.crow button{min-height:36px;padding:.35rem .9rem}
+.crow button:hover{border-color:var(--hl-ink);color:var(--hl-ink)}
+/* Barra de avance en violeta */
+.progress .seg i{background:var(--hl-ink)}
+
+
+
+/* Testimonio completo visible por defecto, con opción de achicar */
+.quotes .full{display:grid;gap:.7rem}
+.quotes .full p{font-size:.92rem;color:var(--muted);margin:0}
+.more-btn{justify-self:start;font:600 .88rem var(--body);color:var(--sky);background:transparent;border:0;padding:.3rem 0;cursor:pointer;display:inline-flex;gap:.4rem;align-items:center}
+.more-btn::after{content:"−";font-family:var(--mono)}
+.more-btn[aria-expanded="false"]::after{content:"+"}
+.quotes figure{grid-template-rows:auto auto auto 1fr}
+.quotes figcaption{align-self:end}
+/* Servicios rediseñados: cada grupo = cabecera de color + mosaicos con ícono */
+#servicios{background:linear-gradient(180deg,var(--band),var(--bg))}
+.offer{display:grid;gap:1.25rem}
+.group{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.g-head{background:linear-gradient(155deg,var(--card-a),var(--card-b));color:var(--on-card);padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-direction:column;gap:.9rem;align-items:flex-start}
+.g-head .for{font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;background:color-mix(in srgb,var(--on-card) 16%,transparent);padding:4px 10px;border-radius:999px}
+.g-head h3{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;font-stretch:82%;color:var(--on-card)}
+.g-head p{color:var(--on-card-2);font-size:.95rem}
+.g-btn{margin-top:auto;background:var(--on-card);border-color:var(--on-card);color:var(--card-a);min-height:48px}
+.g-btn:hover{opacity:.92}
+.tiles{list-style:none;margin:0;padding:clamp(1rem,2.4vw,1.6rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-content:center}
+.tile{display:flex;gap:.9rem;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.1rem;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--hl-ink);transform:translateY(-2px)}
+.tile>div{display:grid;gap:.25rem;min-width:0}
+.tile b{font-size:1.05rem;font-weight:600;line-height:1.3}
+.tile>div>span{color:var(--muted);font-size:.93rem;line-height:1.5}
+.ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--hl-soft);color:var(--hl-ink);border:1px solid color-mix(in srgb,var(--hl) 45%,transparent)}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.extra-tile{display:flex;align-items:center;gap:1rem;border:1.5px dashed color-mix(in srgb,var(--hl-ink) 70%,transparent);border-radius:16px;padding:1.1rem 1.4rem;background:var(--surface)}
+.extra-tile>div{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.extra-tile .tag{font:600 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--hl);color:var(--on-hl);padding:4px 10px;border-radius:999px}
+.extra-tile strong{font-family:var(--display);font-weight:700;font-stretch:90%;font-size:clamp(1.05rem,2vw,1.25rem)}
+@media (max-width:860px){.group{grid-template-columns:1fr}.g-btn{margin-top:.4rem}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}}
+/* Selector de paleta: solo para revisar */
+.palette{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:35;background:rgba(7,23,49,.94);border:1px solid var(--line);border-radius:14px;padding:.6rem .7rem;display:grid;gap:.45rem;box-shadow:0 12px 30px -12px rgba(0,0,0,.7);max-width:calc(100vw - 24px - 120px)}
+.palette small{font:500 .72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.palette div{display:flex;flex-wrap:wrap;gap:.35rem}
+.palette button{display:inline-flex;align-items:center;gap:.4rem;font:600 .82rem var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;cursor:pointer;min-height:34px}
+.palette button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.palette button[aria-pressed="true"]{border-color:var(--hl);background:var(--hl-soft)}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#inicio">Saltar al contenido</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="dot" aria-hidden="true"></span><b>videoanalisis.mb</b><small>Maximiliano Bagnasco</small></a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#quien">Quién soy</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a class="btn primary sm" href="#contacto">Contacto</a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+<!-- 1 · HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span>● Video análisis de hockey</span></div>
+      <h1 style="margin-top:1rem">Planificá con <em>datos</em></h1>
+      <p class="kicker">Sumá video análisis para tu equipo y llevá el juego al siguiente nivel.</p>
+      <p class="lead">Video análisis para clubes, equipos y jugadores. Compartinos los videos del partido o del entrenamiento y te devolvemos los cortes de cada jugada clave con su análisis, para potenciar el juego con estrategia.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#servicios">Ver servicios</a>
+        <a class="btn" href="#contacto">Hablemos</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="img/hero.jpg" width="900" height="1200" alt="Cámara sobre trípode y tablet con panel de etiquetado, filmando un partido de hockey desde la torre">
+      <figcaption><b>REC</b>Filmación y etiquetado en vivo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2 · PROBLEMA -->
+<section id="problema">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Por qué sumar video análisis</div>
+      <h2>La memoria no alcanza para planificar</h2>
+    </div>
+    <div class="problem">
+      <div class="statcard">
+        <div class="big">59%</div>
+        <p>Es lo que, en promedio, recuerdan con precisión los entrenadores con experiencia de las acciones clave de un partido. Cerca de 4 de cada 10 se pierden. El video análisis recupera esa información.</p>
+        <div>
+          <div class="recall" role="img" aria-label="59% recordado, 41% perdido"><i style="width:59%"></i></div>
+          <div class="recall-legend" style="margin-top:.4rem"><span>Recordado · 59%</span><span>Se pierde · 41%</span></div>
+        </div>
+        <p class="source">Fuente: Laird y Waters (2008), <a href="https://ideas.repec.org/a/taf/rpanxx/v8y2008i1p76-84.html" target="_blank" rel="noopener">“Eyewitness Recollection of Sport Coaches”</a>, International Journal of Performance Analysis in Sport.</p>
+      </div>
+      <div class="points">
+        <div class="point"><h3>Correcciones con evidencia objetiva</h3><p class="muted">El video permite destacar lo positivo y corregir lo negativo sobre imágenes concretas, sin sesgos ni impresiones del momento.</p></div>
+        <div class="point"><h3>Mejor comunicación con el plantel</h3><p class="muted">Mostrar la jugada ayuda a que el jugador entienda la corrección más rápido que con una explicación verbal. Además, cada uno puede ver su propio rendimiento.</p></div>
+        <div class="point"><h3>Decisiones basadas en información</h3><p class="muted">Los cortes y los datos de cada partido ayudan al cuerpo técnico a confirmar o ajustar lo que planifica para la semana.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · QUIÉN SOY -->
+<section id="quien">
+  <div class="wrap about">
+    <div class="text">
+      <div class="eyebrow">Quién soy</div>
+      <h2>De jugador de Hockey a video analista profesional</h2>
+      <p>Soy Maximiliano Bagnasco, apasionado del hockey desde que tengo uso de razón. Jugador en Quilmes Atlético Club desde los <span class="hl">3 años</span>, entrenador y video analista.</p>
+      <p>Con trayectoria como entrenador desde los <span class="hl">18 años</span>, dirigí desde inferiores hasta Primera. En <span class="hl">2010</span> descubrí el video análisis como herramienta para potenciar el juego de los equipos en los que era ayudante y de los que dirigía.</p>
+      <p>Desde <span class="hl">2020</span> me desempeño como video analista profesional. Trabajé para los Seleccionados de Buenos Aires y distintos clubes de Buenos Aires y Europa. Actualmente soy video analista del plantel profesional de Fútbol de Quilmes Atlético Club.</p>
+    </div>
+    <figure class="about-photo"><img src="img/maximiliano.jpg" width="800" height="1000" alt="Maximiliano Bagnasco en la tribuna, con la cámara de filmación detrás" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- 6 · TRAYECTORIA -->
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Trayectoria</div>
+      <h2>Selecciones, clubes y certificaciones</h2>
+    </div>
+    <div class="cv">
+      <div>
+        <h3>Video analista</h3>
+        <ul>
+          <li><span>2026</span>Video analista del Plantel Profesional de Fútbol, Quilmes Atlético Club</li>
+          <li><span>2026</span>Plantel Superior Femenino, Los Matreros<small>Entrenador: Lucas Martoglio</small></li>
+          <li><span>2025</span>Club Rapid, Bélgica<small>Entrenador: Juan Quacquarini</small></li>
+          <li><span>2025</span>Plantel Superior Damas, SAG<small>Entrenadora: Sofía Maccari</small></li>
+          <li><span>2022 – 2025</span>Seleccionado de Buenos Aires<small>Damas y caballeros · Sub 14, Sub 16, Sub 19 y Mayor</small><small>Coordinadores: Marcelo Garrafo, Carlos Geneyro y Gabriel Minadeo</small><small>Entrenadores: Jorge Crovetto, Matías D’Stefano y Marco Riccardi</small></li>
+          <li><span>2017 – 2024</span>Plantel Superior Damas C, Quilmes Atlético Club<small>Entrenadores: Marivi Moyano y Maximiliano Bagnasco</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Entrenador y coordinación</h3>
+        <ul>
+          <li><span>2024 – 2025</span>Coordinador general de Damas<small>Quilmes Atlético Club</small></li>
+          <li><span>2020 – 2024</span>Ayudante de coordinación de Damas<small>Quilmes Atlético Club</small></li>
+          <li><span>2017 – 2024</span>Cuerpo técnico, Plantel Mayor Damas C<small>Quilmes Atlético Club</small></li>
+          <li><span>Desde los 18 años</span>Entrenador, de inferiores a Primera<small>Quilmes Atlético Club</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certificaciones</h3>
+        <ul>
+          <li><span>2026</span>Análisis de Datos Aplicado al Fútbol<small>Academia Argentina de Video Análisis Deportivo y Scout.ear</small></li>
+          <li><span>2026</span>Video análisis en Fútbol<small>Academia Argentina de Video Análisis Deportivo</small></li>
+          <li><span>2025</span>Análisis Tecnológico<small>Confederación Argentina de Hockey</small></li>
+          <li><span>2024</span>Coach Nivel 2<small>Federación Internacional de Hockey (FIH)</small></li>
+          <li><span>2018</span>Entrenador Nacional de Hockey, niveles 1, 2 y 3<small>Confederación Argentina de Hockey</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · SERVICIOS (incluye cómo funciona) -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Servicios</div>
+      <h2>Elegí cómo trabajamos con tu equipo</h2>
+      <p class="muted">Analizamos el video que nos enviás o filmamos el partido nosotros.</p>
+    </div>
+    <div class="offer">
+      <article class="group">
+        <div class="g-head">
+          <span class="for">Si ya tenés el video</span>
+          <h3>Análisis de video</h3>
+          <p>Podés mandar el video completo o por cuartos. Si viene en partes, lo unimos nosotros.</p>
+          <a class="btn g-btn" data-wa="Hola Maximiliano, quiero consultar por el análisis de video para mi equipo." href="https://wa.me/5491155722542" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+        <ul class="tiles">
+          <li class="tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg></span><div><b>Análisis del partido</b><span>Los cortes de las jugadas que pactamos con el cuerpo técnico.</span></div></li>
+          <li class="tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span><div><b>Análisis individual de jugador</b><span>Todas las participaciones del jugador o la jugadora, defensivas y ofensivas.</span></div></li>
+        </ul>
+      </article>
+      <article class="group">
+        <div class="g-head">
+          <span class="for">A coordinar según disponibilidad</span>
+          <h3>Filmación y análisis</h3>
+          <a class="btn g-btn" data-wa="Hola Maximiliano, quiero consultar disponibilidad para filmar un partido." href="https://wa.me/5491155722542" target="_blank" rel="noopener">Consultar disponibilidad</a>
+        </div>
+        <ul class="tiles">
+          <li class="tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10.5l6-3v9l-6-3"/></svg></span><div><b>Filmación con cámara</b><span>Entregable: El partido completo.</span></div></li>
+          <li class="tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M7.3 7.3l2.2 2.2M16.7 7.3l-2.2 2.2M7.3 16.7l2.2-2.2M16.7 16.7l-2.2-2.2"/></svg></span><div><b>Filmación con drone</b><span>Entregable: El partido completo.</span></div></li>
+          <li class="tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span><div><b>Filmación y análisis en vivo</b><span>Con cámara. Análisis y envío de jugadas en vivo.</span></div></li>
+          <li class="tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3L20 17M8.2 15.7L20 7"/></svg></span><div><b>Filmación y análisis post partido</b><span>Con cámara o drone, para el equipo o para un jugador. Se entregan cortes de jugadas acordadas.</span></div></li>
+        </ul>
+      </article>
+      <div class="extra-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b class="tag">Extra</b><strong>Base de datos y estadística de acciones de juego</strong></div></div>
+    </div>
+
+    <div class="sec-head how-head">
+      <div class="eyebrow">Cómo funciona</div>
+      <h3 class="h3-lg">Del partido a los cortes, en cuatro pasos</h3>
+    </div>
+    <div class="editor" id="editor">
+      <div class="ed-bar"><span class="rec"><i aria-hidden="true"></i>proceso_de_trabajo.mp4</span><span id="edTc">00:00 / 60:00</span></div>
+      <div class="ed-body">
+        <div class="ruler" aria-hidden="true"><span>Q1 · 00:00</span><span>Q2 · 15:00</span><span>Q3 · 30:00</span><span>Q4 · 45:00</span></div>
+        <ol class="clips" id="clips">
+          <li class="clip on" tabindex="0"><div class="film"><b>Clip 01</b><b>Video</b></div><div class="txt"><h3>Recibimos o filmamos el partido</h3><p>Nos enviás el video completo o por cuartos (lo unimos si hace falta), o lo filmamos nosotros con cámara o drone.</p></div></li>
+          <li class="clip" tabindex="0"><div class="film"><b>Clip 02</b><b>Objetivo</b></div><div class="txt"><h3>Pactamos los cortes</h3><p>Definimos con el cuerpo técnico qué jugadas se van a analizar, en base al objetivo definido.</p></div></li>
+          <li class="clip" tabindex="0"><div class="film"><b>Clip 03</b><b>Cortes</b></div><div class="txt"><h3>Cortes y análisis</h3><p>Cortamos cada jugada pactada y la dejamos lista para analizar. También podemos entregar un análisis detallado con mirada crítica.</p></div></li>
+          <li class="clip" tabindex="0"><div class="film"><b>Clip 04</b><b>Entrega</b></div><div class="txt"><h3>Te los entregamos</h3><p>Dentro de las <span class="hl">24 a 48 horas</span> desde que acordamos los cortes, en una carpeta de Drive o una lista de YouTube.</p></div></li>
+        </ol>
+        <div class="playhead2" id="playhead" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · GALERÍA -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Galería</div>
+      <h2>En la torre y frente al partido</h2>
+    </div>
+    <div class="gallery">
+      <div class="track" id="track" tabindex="0" aria-label="Fotos, deslizá para ver más" aria-roledescription="carrusel">
+        <figure class="slide"><button type="button" class="zoom" data-i="0" aria-label="Ver foto 1 más grande"><img src="img/g/01.jpg" width="720" height="900" alt="Maximiliano en la torre de filmación con la cámara"></button><figcaption><span>En la torre</span></figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="1" aria-label="Ver foto 2 más grande"><img src="img/g/02.jpg" width="720" height="900" alt="Cámara y teclado de etiquetado frente a una cancha de hockey de noche" loading="lazy"></button><figcaption><span>Hockey · Partido nocturno</span>Filmación y etiquetado en vivo</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="2" aria-label="Ver foto 3 más grande"><img src="img/g/03.jpg" width="720" height="900" alt="Notebook con el software de análisis etiquetando el partido Rapid contra Namur" loading="lazy"></button><figcaption><span>Hockey · Bélgica</span>Análisis de Rapid vs. Namur</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="3" aria-label="Ver foto 4 más grande"><img src="img/g/04.jpg" width="720" height="900" alt="Tablet con Nacsport Tagview y cámara frente a una cancha de hockey" loading="lazy"></button><figcaption><span>Hockey</span>Etiquetado en tablet con Nacsport</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="4" aria-label="Ver foto 5 más grande"><img src="img/g/05.jpg" width="720" height="900" alt="Cámara, notebook y equipos de análisis en la torre frente a una cancha de hockey azul" loading="lazy"></button><figcaption><span>Hockey</span>Puesto de análisis en la torre</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="5" aria-label="Ver foto 6 más grande"><img src="img/g/06.jpg" width="720" height="900" alt="Tablet con el panel de etiquetado de jugadas y la cámara en un partido nocturno" loading="lazy"></button><figcaption><span>Hockey</span>Panel de etiquetado en vivo</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="6" aria-label="Ver foto 7 más grande"><img src="img/g/07.jpg" width="720" height="900" alt="Maximiliano grabando un partido con la cámara sobre trípode" loading="lazy"></button><figcaption><span>Filmación</span></figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="7" aria-label="Ver foto 8 más grande"><img src="img/g/08.jpg" width="720" height="900" alt="Plantel y cuerpo técnico abrazados en ronda en la cancha" loading="lazy"></button><figcaption><span>Hockey</span>Seleccionado de Buenos Aires</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="8" aria-label="Ver foto 9 más grande"><img src="img/g/09.jpg" width="720" height="900" alt="Tres integrantes del cuerpo técnico con medallas en un estadio de hockey" loading="lazy"></button><figcaption><span>Hockey</span>Seleccionado de Buenos Aires</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="9" aria-label="Ver foto 10 más grande"><img src="img/g/10.jpg" width="720" height="900" alt="Cámara, teclado de etiquetado y notebook en el estadio de Quilmes" loading="lazy"></button><figcaption><span>Fútbol · Quilmes Atlético Club</span>Filmación y etiquetado en el estadio</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="10" aria-label="Ver foto 11 más grande"><img src="img/g/11.jpg" width="720" height="900" alt="Cámara y tablet de etiquetado en la tribuna del estadio de Quilmes durante un partido nocturno" loading="lazy"></button><figcaption><span>Fútbol · Quilmes Atlético Club</span>Plantel profesional</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="11" aria-label="Ver foto 12 más grande"><img src="img/g/12.jpg" width="720" height="900" alt="Notebook con el partido de Quilmes y el panel de etiquetado" loading="lazy"></button><figcaption><span>Fútbol · Quilmes Atlético Club</span>Etiquetado del partido en vivo</figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="12" aria-label="Ver foto 13 más grande"><img src="img/g/13.jpg" width="720" height="900" alt="Maximiliano junto a un colega del cuerpo técnico de Quilmes en la cancha" loading="lazy"></button><figcaption><span>Fútbol · Quilmes Atlético Club</span></figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="13" aria-label="Ver foto 14 más grande"><img src="img/g/14.jpg" width="720" height="900" alt="Maximiliano caminando con el trípode y el bolso de equipos" loading="lazy"></button><figcaption><span>Trabajo de campo</span></figcaption></figure>
+        <figure class="slide"><button type="button" class="zoom" data-i="14" aria-label="Ver foto 15 más grande"><img src="img/g/15.jpg" width="720" height="900" alt="Control de dron con la imagen de la cancha en un estadio de fútbol" loading="lazy"></button><figcaption><span>Fútbol</span>Filmación con dron</figcaption></figure>
+      </div>
+      <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+        <div class="lb-top"><span id="lbCount">1 / 4</span><button type="button" id="lbClose" aria-label="Cerrar">✕</button></div>
+        <div class="lb-stage"><button type="button" class="lb-nav" id="lbPrev" aria-label="Foto anterior">←</button><img id="lbImg" src="" alt=""><button type="button" class="lb-nav" id="lbNext" aria-label="Foto siguiente">→</button></div>
+        <div class="lb-cap" id="lbCap"></div>
+      </dialog>
+      <div class="gal-ctrl">
+        <button type="button" class="arrow" id="prev" aria-label="Foto anterior">←</button>
+        <button type="button" class="arrow" id="next" aria-label="Foto siguiente">→</button>
+        <div class="dots" id="dots" aria-label="Elegir foto"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · TESTIMONIOS -->
+<section id="testimonios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Testimonios</div>
+      <h2>Los que ya nos conocen</h2>
+      <p class="muted swipe-hint">Deslizá para ver más →</p>
+    </div>
+    <div class="quotes" tabindex="0" aria-label="Testimonios">
+      <figure>
+        <blockquote>“Destaco la capacidad de Maxi para adaptarse a nuestras necesidades, interpretar lo que buscamos trabajar en cada partido y organizar el material de manera clara y práctica, facilitando el análisis y la transmisión de conceptos a los jugadores.”</blockquote>
+        <div class="full" id="full1">
+          <p>“Como actualmente me encuentro trabajando en otro país, con Maxi trabajamos de manera remota a través de YouTube, lo que nos permite mantener una dinámica de trabajo práctica y eficiente a pesar de la distancia.</p>
+          <p>Le envío el partido que necesitamos analizar y le indico las situaciones específicas que me interesa observar, de acuerdo con las características y necesidades de cada encuentro. A partir de esas indicaciones, Maxi realiza el análisis y organiza una lista de reproducción en YouTube, separando las distintas fases del juego, como salidas, bloqueos, ingresos, córners y goles.</p>
+          <p>De esta manera, tengo todo el material organizado y dividido por situaciones de juego, lo que me permite acceder fácilmente a las acciones que quiero mostrarles a los jugadores y utilizarlas como herramienta de análisis y preparación.”</p>
+        </div>
+        <button type="button" class="more-btn" aria-expanded="true" aria-controls="full1">Achicar</button>
+        <figcaption><b>Juan Quacquarini</b><span class="muted">Rapid, Bélgica · Trabajo a distancia</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Destaco especialmente la practicidad de la metodología, la organización del material y la posibilidad de contar con los videos preparados para trabajar sobre las necesidades del cuerpo técnico.”</blockquote>
+        <div class="full" id="full2">
+          <p>“La experiencia de trabajar con Maxi en el seleccionado fue muy positiva. La metodología de trabajo que utilizamos era muy práctica y nos permitía tener el material organizado y disponible para analizar las situaciones que necesitábamos.</p>
+          <p>Durante el proceso de selección, recibíamos los videos después de cada entrenamiento y Maxi se encargaba de realizar cortes específicos cuando necesitábamos profundizar en determinadas situaciones.</p>
+          <p>Una vez iniciado el torneo, el trabajo se volvía aún más dinámico, ya que ambos utilizábamos la misma plataforma. Al finalizar cada partido, contábamos con el video completo y el taggeo correspondiente, lo que nos permitía sincronizar el material y realizar un análisis más detallado del rendimiento del equipo.</p>
+          <p>También trabajábamos sobre los rivales a partir de los cortes de sus partidos disputados durante el torneo, lo que nos facilitaba el acceso a las situaciones más relevantes para preparar cada encuentro.”</p>
+        </div>
+        <button type="button" class="more-btn" aria-expanded="true" aria-controls="full2">Achicar</button>
+        <figcaption><b>Matías D’Stefano</b><span class="muted">Seleccionado de Buenos Aires</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Destaco especialmente su predisposición, su capacidad para adaptarse a las necesidades del equipo y la rapidez con la que entregaba el material, facilitando mucho la tarea de análisis y preparación de los partidos.”</blockquote>
+        <div class="full" id="full3">
+          <p>“Con Maxi tuve la oportunidad de trabajar tanto en el seleccionado como en Los Matreros, y en ambas experiencias la dinámica de trabajo fue muy positiva.</p>
+          <p>En el seleccionado, la metodología era muy cómoda, ya que Maxi siempre estaba a disposición para filmar los entrenamientos y las situaciones que necesitábamos registrar, adaptándose a los requerimientos del cuerpo técnico.</p>
+          <p>Cuando comenzó a trabajar conmigo en Los Matreros, volvió a demostrar esa capacidad de adaptación, ajustándose a nuestros recursos y a la metodología que necesitábamos para agilizar el trabajo y disponer del material de manera rápida y organizada.</p>
+          <p>La dinámica era sencilla: entre el domingo y el lunes le enviaba los videos de nuestro partido o del rival, junto con las indicaciones de las situaciones que necesitaba analizar, y para el martes ya tenía preparados los cortes solicitados. Maxi organizaba todo el material en una carpeta de Google Drive, con las distintas acciones separadas en archivos individuales, lo que me permitía descargarlas fácilmente y utilizarlas para el análisis y el trabajo con los jugadores.”</p>
+        </div>
+        <button type="button" class="more-btn" aria-expanded="true" aria-controls="full3">Achicar</button>
+        <figcaption><b>Lucas Martoglio</b><span class="muted">Seleccionado de Buenos Aires y Los Matreros</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Cómo envío el partido?</summary><p>Completo o por cuartos. Si viene en partes, lo unimos nosotros. Podés mandarlo por Drive, YouTube, WeTransfer o la plataforma que te resulte más cómoda.</p></details>
+      <details><summary>¿Qué jugadas se cortan?</summary><p>Las que pactamos previamente con el cuerpo técnico. En el análisis individual, todas las participaciones defensivas y ofensivas del jugador o la jugadora.</p></details>
+      <details><summary>¿Cómo recibo los cortes?</summary><p>En una carpeta de Drive o en una lista de reproducción de YouTube, según lo que sea más práctico para el equipo.</p></details>
+      <details><summary>¿Ofrecen estadísticas?</summary><p>Sí, como servicio extra: base de datos y estadística de acciones de juego.</p></details>
+      <details><summary>¿Cuánto tarda la entrega?</summary><p>La entrega se hace dentro de las <span class="hl">24 a 48 horas</span> desde que acordamos los cortes.</p></details>
+      <details><summary>¿Trabajan a distancia?</summary><p>Sí. Nos compartís el video y te enviamos los cortes por YouTube o Google Drive, estés donde estés. Por ejemplo, trabajamos así con Rapid, de Bélgica.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · CONTACTO -->
+<section id="contacto" style="border-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div style="display:grid;gap:1rem;align-content:start">
+        <div class="eyebrow">Contacto</div>
+        <h2>Hablemos de tu equipo</h2>
+        <p class="muted">Contanos qué categoría querés analizar y armamos la propuesta.</p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem">
+          <a class="btn primary" data-wa="Hola Maximiliano, vi tu propuesta de video análisis y quiero hacerte una consulta." href="https://wa.me/5491155722542" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="crow"><div><small>WhatsApp</small><span id="waText">+54 9 11 5572-2542</span></div><button type="button" data-copy="waText">Copiar</button></div>
+        <div class="crow"><div><small>Mail</small><span id="mailText">videoanalisis.mb@gmail.com</span></div><button type="button" data-copy="mailText">Copiar</button></div>
+        <div class="crow"><div><small>Instagram</small><a id="igText" href="https://www.instagram.com/videoanalisis.mb/" target="_blank" rel="noopener">@videoanalisis.mb</a></div><button type="button" data-copy="igText">Copiar</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 · videoanalisis.mb · Maximiliano Bagnasco</div></footer>
+<a class="btn primary fab" href="#contacto">Contacto</a>
+
+<script>
+(function(){
+
+
+
+
+  // Testimonios: achicar / ver completo
+  document.querySelectorAll('.more-btn').forEach(b=>b.addEventListener('click',()=>{
+    const open=b.getAttribute('aria-expanded')==='true',box=document.getElementById(b.getAttribute('aria-controls'));
+    box.hidden=open;b.setAttribute('aria-expanded',!open);b.textContent=open?'Leer testimonio completo':'Achicar';
+  }));
+
+  // WhatsApp con mensaje precargado
+  document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/5491155722542?text='+encodeURIComponent(a.dataset.wa)});
+
+  // Carrusel
+  const track=document.getElementById('track'),slides=[...track.children],dots=document.getElementById('dots');
+  const prev=document.getElementById('prev'),next=document.getElementById('next');
+  slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.addEventListener('click',()=>go(i));dots.appendChild(b)});
+  function step(){return slides[1]?slides[1].offsetLeft-slides[0].offsetLeft:track.clientWidth}
+  function idx(){return Math.round(track.scrollLeft/step())}
+  function go(i){track.scrollTo({left:Math.max(0,Math.min(i,slides.length-1))*step()})}
+  function sync(){const i=idx(),max=track.scrollWidth-track.clientWidth-4;
+    [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i));
+    prev.disabled=track.scrollLeft<4; next.disabled=track.scrollLeft>=max;}
+  prev.addEventListener('click',()=>go(idx()-1));
+  next.addEventListener('click',()=>go(idx()+1));
+  track.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+  addEventListener('resize',sync);sync();
+
+  // Foto ampliada al hacer clic
+  (function(){
+    const dlg=document.getElementById('lightbox'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cnt=document.getElementById('lbCount');
+    const zs=[...document.querySelectorAll('.slide .zoom')];let cur=0,last=null;
+    function show(i){cur=(i+zs.length)%zs.length;const z=zs[cur],t=z.querySelector('img'),fc=z.parentElement.querySelector('figcaption');
+      img.src=t.getAttribute('src').replace(/\.jpg$/,'-full.jpg');img.alt=t.alt;cap.innerHTML=fc?fc.innerHTML:'';cnt.textContent=(cur+1)+' / '+zs.length;}
+    function open(i){last=document.activeElement;show(i);if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
+    function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open');}
+    zs.forEach((z,i)=>z.addEventListener('click',()=>open(i)));
+    document.getElementById('lbClose').addEventListener('click',close);
+    document.getElementById('lbPrev').addEventListener('click',()=>show(cur-1));
+    document.getElementById('lbNext').addEventListener('click',()=>show(cur+1));
+    dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.classList.contains('lb-stage'))close()});
+    dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key==='Escape'&&!dlg.close)close()});
+    dlg.addEventListener('close',()=>{if(last)last.focus()});
+    let x0=null;img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+    img.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null});
+  })();
+
+  // Línea de tiempo del proceso: cabezal que recorre los 4 clips
+  (function(){
+    const ed=document.getElementById('editor'),clips=[...document.querySelectorAll('#clips .clip')],ph=document.getElementById('playhead'),tc=document.getElementById('edTc'),list=document.getElementById('clips');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=16000;
+    let t0=performance.now(),offset=0,visible=true;
+    function place(p){
+      const vertical=innerWidth<=760, r=list.getBoundingClientRect(), b=ph.parentElement.getBoundingClientRect();
+      if(vertical){ph.style.left='';ph.style.top=(r.top-b.top+p*r.height)+'px';}
+      else{ph.style.top='';ph.style.left=(r.left-b.left+p*r.width)+'px';}
+      const i=Math.min(3,Math.floor(p*4));clips.forEach((c,j)=>c.classList.toggle('on',j===i));
+      const m=Math.floor(p*60),sec=Math.floor(p*3600)%60;tc.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+' / 60:00';
+    }
+    function frame(now){if(visible){place((Math.max(0,now-t0)/DUR+offset)%1)}requestAnimationFrame(frame)}
+    clips.forEach((c,i)=>{const jump=()=>{offset=i/4+.001;t0=performance.now();if(reduce)place(offset)};c.addEventListener('click',jump);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jump()}})});
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(ed);
+    if(reduce){place(0);addEventListener('resize',()=>place(offset))}else requestAnimationFrame(frame);
+  })();
+
+  // Nav activa + barra de progreso
+  const links=[...document.querySelectorAll('nav.links a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  // Barra de avance como una línea de tiempo: un clip por sección, separados por cortes
+  const bar=document.getElementById('progress');
+  const parts=[...document.querySelectorAll('main > section')];
+  const segs=parts.map(()=>{const d=document.createElement('span');d.className='seg';d.innerHTML='<i></i>';bar.appendChild(d);return d});
+  const head=document.createElement('span');head.className='ph';bar.appendChild(head);
+  let bounds=[];
+  function layout(){const H=document.documentElement.scrollHeight;bounds=parts.map(s=>s.offsetTop/H);bounds.push(1);bounds[0]=0;
+    segs.forEach((g,i)=>g.style.flex=Math.max(.001,bounds[i+1]-bounds[i])+' 1 0');}
+  addEventListener('resize',()=>{layout();onScroll()});addEventListener('load',()=>{layout();onScroll()});layout();
+  function onScroll(){
+    const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
+    segs.forEach((g,i)=>{const f=Math.min(1,Math.max(0,(p-bounds[i])/(bounds[i+1]-bounds[i])));g.firstChild.style.width=(f*100)+'%'});
+    head.style.left=(p*100)+'%';
+    let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)cur=i});
+    links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Copiar datos de contacto
+  function toast(msg){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+    const el=document.getElementById(b.dataset.copy);const txt=el.textContent.trim();
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texto seleccionado: copialo con Ctrl+C')};
+    try{navigator.clipboard.writeText(txt).then(()=>toast('Copiado: '+txt)).catch(sel)}catch(e){sel()}
+  }));
+})();
+</script>
+
+</body>
+</html>
