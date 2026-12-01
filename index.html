@@ -376,8 +376,20 @@ p.muted,.muted{color:#A9C0DA}
 .group{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
 .g-head{background:linear-gradient(155deg,var(--card-a),var(--card-b));color:var(--on-card);padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-direction:column;gap:.9rem;align-items:flex-start}
 .g-head .for{font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;background:color-mix(in srgb,var(--on-card) 16%,transparent);padding:4px 10px;border-radius:999px}
-.g-head h3{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;font-stretch:82%;color:var(--on-card)}
+.g-head h3{font-size:clamp(2rem,3.4vw,2.6rem);font-weight:800;font-stretch:82%;color:var(--on-card)}
 .g-head p{color:var(--on-card-2);font-size:.95rem}
+/* Cabeceras de servicios centradas; título que se adapta al formato */
+.g-head{align-items:center;text-align:center}
+.g-head h3.stack{line-height:1}
+@media (min-width:861px){
+  .g-head h3.stack{display:grid;justify-items:center;row-gap:.12em;margin-block:auto;font-size:clamp(2.2rem,3.6vw,2.9rem)}
+  .g-head h3.stack .y{font-size:.5em;font-weight:600;opacity:.85}
+  .g-head h3.stack+.g-btn{margin-top:0}
+}
+@media (max-width:860px){
+  .g-head h3.stack{display:block;text-wrap:balance}
+  .g-head h3{font-size:clamp(1.9rem,6.5vw,2.8rem)}
+}
 .g-btn{margin-top:auto;background:var(--on-card);border-color:var(--on-card);color:var(--card-a);min-height:48px}
 .g-btn:hover{opacity:.92}
 .tiles{list-style:none;margin:0;padding:clamp(1rem,2.4vw,1.6rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-content:center}
@@ -549,7 +561,7 @@ p.muted,.muted{color:#A9C0DA}
       <article class="group">
         <div class="g-head">
           <span class="for">A coordinar según disponibilidad</span>
-          <h3>Filmación y análisis</h3>
+          <h3 class="stack"><span>Filmación</span> <span class="y">y</span> <span>Análisis</span></h3>
           <a class="btn g-btn" data-wa="Hola Maximiliano, quiero consultar disponibilidad para filmar un partido." href="https://wa.me/5491155722542" target="_blank" rel="noopener">Consultar disponibilidad</a>
         </div>
         <ul class="tiles">
